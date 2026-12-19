@@ -1,147 +1,171 @@
 # LoomGuard
 
-[English](#english) | [Français](#français)
-
-## English
-
-LoomGuard is a firmware for [MeshCore](https://github.com/meshcore-dev/MeshCore) **repeaters**, based on MeshCore 1.19.0. It has two goals:
-
-1. **Cope with floods of machine traffic without limiting the network.** No packet type, channel or scope is blocked. A source that sends more than its share of airtime keeps that share, and only the excess is not relayed.
-2. **Last longer on battery.** The GPS runs for a few minutes a day instead of all the time, and power saving is on by default on nRF52 boards.
-
-It works with standard MeshCore nodes and apps. You can mix LoomGuard and MeshCore repeaters in the same network.
-
-**[Download the firmware](../../releases)**. This repository holds only this page and the releases. The LoomGuard source code is not published.
-
-LoomGuard is an independent fork. It is not an official MeshCore release and the MeshCore project does not endorse it. Please report LoomGuard problems [here](../../issues), not to MeshCore.
-
-### Differences from MeshCore 1.19
-
-| Function | MeshCore 1.19 | LoomGuard |
-|---|---|---|
-| Relaying floods | No airtime quota per source | Every source has the same airtime quota. Above it, adverts, channel data and private messages are not relayed |
-| Busy network | Fewest hops first | Direct and local traffic first, then chat, then repeater management, then the rest |
-| Duplicate detection | Last 160 packets | Last 1024 packets, for 30 minutes |
-| Statistics | Counters since boot | Also hourly statistics, read by radio |
-| GPS | Off by default; when on, all the time or periodic | By default, one short fix after a power cut, then one every 24 hours |
-| Clock on nRF52 | Lost at every reset | Kept across a reset, but not across a power cut |
-| Power saving on nRF52 | Off by default | On by default for new installs |
-
-- **The quota:** a source can use 15 seconds of airtime at once, then earns back 1 second every 10 minutes. A source is a node that advertises, a pair of nodes that talk to each other, or a channel.
-- **Never refused by the quota:** channel messages, acknowledgements, and the traffic used to manage repeaters (logins, requests, responses and returned paths). Direct traffic is not counted.
-- **Remote commands** are private messages. Once you are logged in they usually go direct, so the quota does not apply. `set flood.limit.dm off` stops refusing private messages.
-
-### Settings
-
-Read a setting with `get <key>` and change it with `set <key> <value>`, over USB or from a remote admin session.
-
-| Key | Values | Default | Effect |
-|---|---|---|---|
-| `flood.limit` | `on`, `off` | `on` | Airtime quota per source |
-| `flood.limit.dm` | `on`, `off` | `on` | Private messages follow the quota |
-| `flood.congestion` | `on`, `off` | `on` | Order of relays and reserved space when the network is busy |
-| `lgstats` | `on`, `admin`, `off` | `on` | Who can read the hourly statistics. With `on`, guests can too, except the pages that identify senders |
-| `gps.sched` | `on`, `off` | `on` | Scheduled GPS |
-
-All the MeshCore settings are still there. LoomGuard never changes the duty cycle: set it for your country with `set dutycycle`.
-
-### Install and update
-
-Take the file that has the exact name of your board. An update from MeshCore or from an older LoomGuard keeps the identity, name, password and settings, as long as you do not erase the board. Try it first on a repeater you can reach with a USB cable.
-
-| Board | Over USB | By radio |
-|---|---|---|
-| **ESP32** (Heltec V3 and V4, LilyGo, Station G2…) | Write the `.bin` file without `merged` at address `0x10000` | Send `start ota` as admin, join the `MeshCore-OTA` Wi-Fi network, open the address given in the reply and upload the same `.bin` file |
-| **nRF52** (RAK4631, Heltec T114, SenseCAP Solar…) | Press reset twice quickly, then copy the `.uf2` file to the USB drive that appears | Send `start ota` as admin, then send the `.zip` file with the nRF Device Firmware Update app (Bluetooth) |
-| **RP2040** (Pico W, RAK11310…) | Hold BOOTSEL while you plug in the board, then copy the `.uf2` file | Not available |
-
-- **First install on an empty ESP32 board:** write the `-merged.bin` file at address `0x0`. Then set the frequency for your country, the name and the admin password, for example with the [MeshCore configuration page](https://config.meshcore.io).
-- **Check the version** with `ver` after an update.
-  - After a Wi-Fi update, if you still see the old version, send `reboot`.
-  - After a USB update of an ESP32 board that was once updated by Wi-Fi, the old version may still run. Update by Wi-Fi, or write the `-merged.bin` file at `0x0` without erasing the board.
-- **If a Bluetooth update fails**, you may need physical access to the board. The [OTAFIX bootloader](https://github.com/oltaco/Adafruit_nRF52_Bootloader_OTAFIX) lowers that risk.
-
-**To go back to MeshCore,** install the official repeater firmware from the [MeshCore flasher](https://flasher.meshcore.io) without erasing the board. Version 1.17 or later keeps your settings. An older version may bring back old or factory settings, including the default admin password, so check them.
-
-### Known limits
-
-- The quota shares airtime between talkative sources. It is not a defence against a determined attacker.
-- On a very busy network, a new private conversation may start with little credit. `set flood.limit.dm off` avoids this.
-- At the slowest radio settings (SF12, 62.5 kHz, CR8), the longest adverts, channel data and private messages cost more than the quota, so they are not relayed.
-- A GPS that never sees the sky is on about half of the time after a power cut, until the clock is set. Use `clock sync` or `set gps.sched off`.
-
-### Licence
-
-LoomGuard contains MeshCore, Copyright (c) 2025 Scott Powell / rippleradios.com, and its own changes, Copyright (c) 2026 Pascal M, both under the MIT License. The firmware also contains libraries with their own licences. Every release comes with the licence texts and the list of these libraries.
+[Français](#français) | [English](#english)
 
 ## Français
 
-LoomGuard est un firmware pour les **répéteurs** [MeshCore](https://github.com/meshcore-dev/MeshCore), basé sur MeshCore 1.19.0. Il a deux objectifs :
+LoomGuard est un programme (firmware) pour les **répéteurs MeshCore**. Il remplace le firmware officiel de votre répéteur, dont il reprend la version 1.19.
 
-1. **Tenir face aux floods de trafic machine sans limiter le réseau.** Aucun type de paquet, aucun canal et aucun scope n'est bloqué. Une source qui émet plus que sa part de temps d'antenne garde cette part, et seul l'excédent n'est pas relayé.
-2. **Durer plus longtemps sur batterie.** Le GPS fonctionne quelques minutes par jour au lieu de rester allumé, et l'économie d'énergie est activée par défaut sur les cartes nRF52.
+**C'est une version d'essai.** Installez-la de préférence sur un répéteur facile à atteindre.
 
-Il fonctionne avec les nœuds et les applications MeshCore habituels. Les répéteurs LoomGuard et MeshCore peuvent cohabiter dans un même réseau.
+### À quoi ça sert
 
-**[Télécharger le firmware](../../releases)**. Ce dépôt ne contient que cette page et les versions publiées. Le code source de LoomGuard n'est pas publié.
+- **Éviter que quelques appareils bavards occupent tout le réseau.** Chaque appareil a droit à la même part de temps d'émission. S'il dépasse, seul le surplus n'est pas relayé.
+- **Économiser la batterie.** Le GPS ne s'allume que quelques minutes par jour.
+- **Mieux savoir ce que fait le répéteur**, avec des statistiques heure par heure.
 
-LoomGuard est un fork indépendant. Ce n'est pas une version officielle de MeshCore, et le projet MeshCore ne le cautionne pas. Signalez les problèmes de LoomGuard [ici](../../issues), pas à MeshCore.
+Rien ne change pour les autres : votre répéteur continue de fonctionner avec l'application MeshCore et avec les répéteurs officiels.
 
-### Différences avec MeshCore 1.19
+### Les différences avec MeshCore 1.19
 
-| Fonction | MeshCore 1.19 | LoomGuard |
+| | MeshCore | LoomGuard |
 |---|---|---|
-| Relais des floods | Pas de quota de temps d'antenne par source | Chaque source a le même quota de temps d'antenne. Au-delà, les annonces, les données de canal et les messages privés ne sont pas relayés |
-| Réseau chargé | Le moins de sauts d'abord | Le trafic direct et local d'abord, puis les messages, puis la gestion des répéteurs, puis le reste |
-| Détection des doublons | Les 160 derniers paquets | Les 1024 derniers paquets, pendant 30 minutes |
-| Statistiques | Compteurs depuis le démarrage | En plus, des statistiques horaires lues par radio |
-| GPS | Éteint par défaut ; une fois activé, en permanence ou périodique | Par défaut, une courte acquisition après une coupure de courant, puis une toutes les 24 heures |
-| Horloge sur nRF52 | Perdue à chaque reset | Gardée après un reset, mais pas après une coupure de courant |
-| Économie d'énergie sur nRF52 | Désactivée par défaut | Activée par défaut sur une nouvelle installation |
+| Appareil qui émet trop | Tout est relayé | Le surplus n'est pas relayé |
+| Réseau très chargé | Le plus proche passe d'abord | Les messages passent avant les données automatiques |
+| Répétitions d'un même message | Mémoire de 160 messages | Mémoire de 1024 messages |
+| Statistiques | Depuis le démarrage | Aussi heure par heure |
+| GPS | Éteint, ou allumé selon vos réglages | Allumé brièvement une fois par jour pour mettre l'heure |
 
-- **Le quota :** une source peut utiliser 15 secondes de temps d'antenne d'un coup, puis regagne 1 seconde toutes les 10 minutes. Une source est un nœud qui s'annonce, une paire de nœuds qui se parlent, ou un canal.
-- **Ce que le quota ne refuse jamais :** les messages de canal, les accusés de réception, et le trafic qui sert à gérer les répéteurs (connexions, requêtes, réponses et chemins de retour). Le trafic direct n'est pas compté.
-- **Les commandes à distance** sont des messages privés. Une fois connecté, elles passent en général en direct et le quota ne s'applique pas. `set flood.limit.dm off` arrête de refuser les messages privés.
+Les messages des canaux ne sont jamais limités. Les messages privés peuvent l'être si l'échange est très intense.
 
-### Réglages
+### Télécharger
 
-Lisez un réglage avec `get <clé>` et modifiez-le avec `set <clé> <valeur>`, par USB ou depuis une session d'administration à distance.
+Choisissez la ligne de votre carte et cliquez sur le fichier.
 
-| Clé | Valeurs | Défaut | Effet |
-|---|---|---|---|
-| `flood.limit` | `on`, `off` | `on` | Quota de temps d'antenne par source |
-| `flood.limit.dm` | `on`, `off` | `on` | Les messages privés suivent le quota |
-| `flood.congestion` | `on`, `off` | `on` | Ordre des relais et places réservées quand le réseau est chargé |
-| `lgstats` | `on`, `admin`, `off` | `on` | Qui peut lire les statistiques horaires. Avec `on`, les invités aussi, sauf les pages qui identifient les émetteurs |
-| `gps.sched` | `on`, `off` | `on` | GPS planifié |
-
-Tous les réglages de MeshCore sont toujours là. LoomGuard ne modifie jamais le rapport cyclique (duty cycle) : réglez-le selon votre pays avec `set dutycycle`.
-
-### Installer et mettre à jour
-
-Prenez le fichier qui porte le nom exact de votre carte. Une mise à jour depuis MeshCore ou un LoomGuard plus ancien conserve l'identité, le nom, le mot de passe et les réglages, tant que vous n'effacez pas la carte. Essayez d'abord sur un répéteur que vous pouvez atteindre avec un câble USB.
-
-| Carte | Par USB | Sans fil |
+| Votre carte | Fichier à télécharger | Autre possibilité |
 |---|---|---|
-| **ESP32** (Heltec V3 et V4, LilyGo, Station G2…) | Écrivez le fichier `.bin` sans `merged` à l'adresse `0x10000` | Envoyez `start ota` en admin, rejoignez le réseau Wi-Fi `MeshCore-OTA`, ouvrez l'adresse donnée dans la réponse et envoyez le même fichier `.bin` |
-| **nRF52** (RAK4631, Heltec T114, SenseCAP Solar…) | Appuyez deux fois rapidement sur reset, puis copiez le fichier `.uf2` sur la clé USB qui apparaît | Envoyez `start ota` en admin, puis envoyez le fichier `.zip` avec l'application nRF Device Firmware Update (Bluetooth) |
-| **RP2040** (Pico W, RAK11310…) | Maintenez BOOTSEL en branchant la carte, puis copiez le fichier `.uf2` | Pas disponible |
+| **Heltec V4** | [LoomGuard-rc7-Heltec-V4.bin](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3-rc.7/LoomGuard-rc7-Heltec-V4.bin) | Mise à jour par Wi-Fi avec le même fichier |
+| **Heltec V3** | [LoomGuard-rc7-Heltec-V3.bin](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3-rc.7/LoomGuard-rc7-Heltec-V3.bin) | Mise à jour par Wi-Fi avec le même fichier |
+| **RAK4631** | [LoomGuard-rc7-RAK4631.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3-rc.7/LoomGuard-rc7-RAK4631.zip) | Par copie sur la carte : [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3-rc.7/LoomGuard-rc7-RAK4631.uf2) |
+| **SenseCAP Solar (P1, P1 Pro)** | [LoomGuard-rc7-SenseCAP-Solar.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3-rc.7/LoomGuard-rc7-SenseCAP-Solar.zip) | Par copie sur la carte : [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3-rc.7/LoomGuard-rc7-SenseCAP-Solar.uf2) |
 
-- **Première installation sur une carte ESP32 vide :** écrivez le fichier `-merged.bin` à l'adresse `0x0`. Réglez ensuite la fréquence de votre pays, le nom et le mot de passe d'administration, par exemple avec la [page de configuration MeshCore](https://config.meshcore.io).
-- **Vérifiez la version** avec `ver` après une mise à jour.
-  - Après une mise à jour par Wi-Fi, si l'ancienne version s'affiche encore, envoyez `reboot`.
-  - Après une mise à jour USB d'une carte ESP32 déjà mise à jour par Wi-Fi, l'ancienne version peut continuer à tourner. Passez par le Wi-Fi, ou écrivez le fichier `-merged.bin` à `0x0` sans effacer la carte.
-- **Si une mise à jour Bluetooth échoue**, il faudra peut-être accéder physiquement à la carte. Le [bootloader OTAFIX](https://github.com/oltaco/Adafruit_nRF52_Bootloader_OTAFIX) réduit ce risque.
+Votre carte n'est pas dans la liste ? Demandez à la personne qui vous a envoyé ici. **N'installez pas le fichier d'une autre carte.**
 
-**Pour revenir à MeshCore,** installez le firmware répéteur officiel depuis le [flasher MeshCore](https://flasher.meshcore.io), sans effacer la carte. Une version 1.17 ou plus récente garde vos réglages. Une version plus ancienne peut ramener d'anciens réglages ou ceux d'usine, y compris le mot de passe d'administration par défaut : vérifiez-les.
+### Installer avec un câble USB
 
-### Limites connues
+1. Branchez la carte à un ordinateur et ouvrez [flasher.meshcore.io](https://flasher.meshcore.io) avec **Chrome** ou **Edge**.
+2. Cliquez sur **Custom Firmware** et choisissez le fichier téléchargé.
+3. **Ne cochez pas « Erase device »** et ne cliquez pas sur « Erase Flash » : cela effacerait l'identité de votre répéteur.
+4. Pour un RAK4631 ou un SenseCAP, cliquez d'abord sur **Enter DFU mode**.
+5. Cliquez sur **Flash!** et attendez la fin.
 
-- Le quota répartit l'antenne entre des sources bavardes. Ce n'est pas une défense contre un attaquant déterminé.
-- Sur un réseau très chargé, une nouvelle conversation privée peut démarrer avec peu de crédit. `set flood.limit.dm off` évite ce cas.
-- Avec les réglages radio les plus lents (SF12, 62,5 kHz, CR8), les annonces, données de canal et messages privés les plus longs coûtent plus que le quota : ils ne sont pas relayés.
-- Un GPS qui ne voit jamais le ciel reste allumé environ la moitié du temps après une coupure de courant, tant que l'horloge n'est pas réglée. Utilisez `clock sync` ou `set gps.sched off`.
+Votre répéteur garde son nom, son mot de passe et ses réglages.
 
-### Licence
+Si la carte est neuve, installez d'abord MeshCore « Repeater » depuis ce même site et réglez-la. Passez ensuite à LoomGuard.
 
-LoomGuard contient MeshCore, Copyright (c) 2025 Scott Powell / rippleradios.com, et ses propres modifications, Copyright (c) 2026 Pascal M, tous deux sous licence MIT. Le firmware contient aussi des bibliothèques qui ont leur propre licence. Chaque version publiée est accompagnée des textes de licence et de la liste de ces bibliothèques.
+### Installer sans câble
+
+Connectez-vous au répéteur en administrateur dans l'application MeshCore, ouvrez la ligne de commande et envoyez `start ota`. Restez à côté du répéteur.
+
+- **Heltec :** connectez-vous au réseau Wi-Fi `MeshCore-OTA`, ouvrez l'adresse donnée dans la réponse et envoyez le fichier `.bin`.
+- **RAK4631 et SenseCAP :** envoyez le fichier `.zip` avec l'application **nRF Device Firmware Update** (Bluetooth). Si l'envoi échoue, il faudra peut-être brancher la carte en USB.
+
+### Vérifier
+
+Envoyez la commande `ver`. La réponse doit contenir `lg.3-rc.7`.
+
+Si vous voyez encore l'ancienne version, envoyez `reboot`, puis de nouveau `ver`. Si rien ne change sur une Heltec, refaites la mise à jour par Wi-Fi.
+
+### Désactiver une fonction
+
+Tout est activé par défaut, il n'y a rien à régler. Ces commandes désactivent une fonction. Remplacez `off` par `on` pour la réactiver.
+
+| Commande | Effet |
+|---|---|
+| `set flood.limit off` | Ne plus limiter les appareils bavards |
+| `set flood.limit.dm off` | Ne plus limiter les messages privés |
+| `set flood.congestion off` | Ne plus donner de priorité aux messages |
+| `set gps.sched off` | Ne plus gérer le GPS automatiquement |
+| `set lgstats off` | Ne plus fournir les statistiques horaires |
+
+### Revenir au firmware officiel
+
+Sur [flasher.meshcore.io](https://flasher.meshcore.io), choisissez votre carte, puis « Repeater », en version 1.17 ou plus récente. Ne cochez pas « Erase device ». Vos réglages sont gardés.
+
+### En savoir plus
+
+LoomGuard est un projet indépendant, basé sur [MeshCore](https://github.com/meshcore-dev/MeshCore) (Copyright © 2025 Scott Powell / rippleradios.com, licence MIT). Ce n'est pas une version officielle. Pour toute question sur LoomGuard, adressez-vous à la personne qui vous l'a proposé, pas à MeshCore.
+
+## English
+
+LoomGuard is a firmware for **MeshCore repeaters**. It replaces the official firmware of your repeater and is based on its version 1.19.
+
+**This is a test version.** Install it on a repeater that is easy to reach if you can.
+
+### What it is for
+
+- **Keep a few talkative devices from filling the network.** Every device gets the same share of airtime. If it sends more, only the excess is not relayed.
+- **Save battery.** The GPS is on for only a few minutes a day.
+- **Know better what the repeater does**, with hour-by-hour statistics.
+
+Nothing changes for others: your repeater still works with the MeshCore app and with official repeaters.
+
+### Differences from MeshCore 1.19
+
+| | MeshCore | LoomGuard |
+|---|---|---|
+| A device sends too much | Everything is relayed | The excess is not relayed |
+| Very busy network | The closest goes first | Messages go before automatic data |
+| Repeats of the same message | Remembers 160 messages | Remembers 1024 messages |
+| Statistics | Since start-up | Also hour by hour |
+| GPS | Off, or on as you set it | On briefly once a day to set the clock |
+
+Channel messages are never limited. Private messages can be if the exchange is very intense.
+
+### Download
+
+Find your board and click the file.
+
+| Your board | File to download | Other way |
+|---|---|---|
+| **Heltec V4** | [LoomGuard-rc7-Heltec-V4.bin](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3-rc.7/LoomGuard-rc7-Heltec-V4.bin) | Update over Wi-Fi with the same file |
+| **Heltec V3** | [LoomGuard-rc7-Heltec-V3.bin](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3-rc.7/LoomGuard-rc7-Heltec-V3.bin) | Update over Wi-Fi with the same file |
+| **RAK4631** | [LoomGuard-rc7-RAK4631.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3-rc.7/LoomGuard-rc7-RAK4631.zip) | By copying to the board: [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3-rc.7/LoomGuard-rc7-RAK4631.uf2) |
+| **SenseCAP Solar (P1, P1 Pro)** | [LoomGuard-rc7-SenseCAP-Solar.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3-rc.7/LoomGuard-rc7-SenseCAP-Solar.zip) | By copying to the board: [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3-rc.7/LoomGuard-rc7-SenseCAP-Solar.uf2) |
+
+Your board is not listed? Ask the person who sent you here. **Do not install the file of another board.**
+
+### Install with a USB cable
+
+1. Connect the board to a computer and open [flasher.meshcore.io](https://flasher.meshcore.io) with **Chrome** or **Edge**.
+2. Click **Custom Firmware** and choose the file you downloaded.
+3. **Do not tick "Erase device"** and do not click "Erase Flash": that would erase the identity of your repeater.
+4. For a RAK4631 or a SenseCAP, click **Enter DFU mode** first.
+5. Click **Flash!** and wait until it ends.
+
+Your repeater keeps its name, password and settings.
+
+If the board is new, first install MeshCore "Repeater" from the same site and set it up. Then install LoomGuard.
+
+### Install without a cable
+
+Log in to the repeater as administrator in the MeshCore app, open the command line and send `start ota`. Stay next to the repeater.
+
+- **Heltec:** join the `MeshCore-OTA` Wi-Fi network, open the address given in the reply and upload the `.bin` file.
+- **RAK4631 and SenseCAP:** send the `.zip` file with the **nRF Device Firmware Update** app (Bluetooth). If it fails, you may need to connect the board over USB.
+
+### Check
+
+Send the `ver` command. The reply must contain `lg.3-rc.7`.
+
+If you still see the old version, send `reboot`, then `ver` again. If nothing changes on a Heltec, update again over Wi-Fi.
+
+### Turn off a function
+
+Everything is on by default and there is nothing to set. These commands turn a function off. Replace `off` with `on` to turn it back on.
+
+| Command | Effect |
+|---|---|
+| `set flood.limit off` | Stop limiting talkative devices |
+| `set flood.limit.dm off` | Stop limiting private messages |
+| `set flood.congestion off` | Stop giving priority to messages |
+| `set gps.sched off` | Stop managing the GPS automatically |
+| `set lgstats off` | Stop providing hourly statistics |
+
+### Go back to the official firmware
+
+On [flasher.meshcore.io](https://flasher.meshcore.io), choose your board, then "Repeater", version 1.17 or later. Do not tick "Erase device". Your settings are kept.
+
+### More
+
+LoomGuard is an independent project based on [MeshCore](https://github.com/meshcore-dev/MeshCore) (Copyright © 2025 Scott Powell / rippleradios.com, MIT License). It is not an official version. For questions about LoomGuard, ask the person who offered it to you, not MeshCore.
