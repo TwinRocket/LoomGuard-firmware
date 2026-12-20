@@ -4,9 +4,31 @@
 
 ## Français
 
-LoomGuard est un programme (firmware) pour les **répéteurs MeshCore**. Il remplace le firmware officiel de votre répéteur, dont il reprend la version 1.19.
+LoomGuard est un firmware pour les **répéteurs MeshCore**. Il s'appuie sur le firmware officiel, dont il suit les versions, et y ajoute une protection contre les appareils trop bavards.
 
-**C'est la première version, encore jeune.** Elle n'a tourné que sur quelques répéteurs. Commencez de préférence par un répéteur facile à atteindre.
+Le projet avance grâce à vos retours. Commencez de préférence par un répéteur facile à mettre à jour.
+
+### Installation
+
+1. Téléchargez le fichier de votre carte.
+2. Installez-le [avec un câble USB](#installer-avec-un-câble-usb) ou [sans câble](#installer-sans-câble).
+3. C'est prêt : votre répéteur garde son nom, son mot de passe et ses réglages.
+
+| Votre carte | Fichier à télécharger | Copie par USB |
+|---|---|---|
+| **Heltec V4** | [.bin](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/heltec_v4_repeater-v1.19.0-lg.3-df86daf.bin) | - |
+| **Heltec V4 R8** | [.bin](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/heltec_v4_r8_repeater-v1.19.0-lg.3-df86daf.bin) | - |
+| **SenseCAP Solar (P1, P1 Pro)** | [.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/SenseCap_Solar_repeater-v1.19.0-lg.3-df86daf.zip) | [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/SenseCap_Solar_repeater-v1.19.0-lg.3-df86daf.uf2) |
+| **RAK4631** | [.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/RAK_4631_repeater-v1.19.0-lg.3-df86daf.zip) | [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/RAK_4631_repeater-v1.19.0-lg.3-df86daf.uf2) |
+| **Heltec V3** | [.bin](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/Heltec_v3_repeater-v1.19.0-lg.3-df86daf.bin) | - |
+| **Seeed Xiao nRF52 WIO** | [.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/Xiao_nrf52_repeater-v1.19.0-lg.3-df86daf.zip) | [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/Xiao_nrf52_repeater-v1.19.0-lg.3-df86daf.uf2) |
+| **RAK 1W (RAK3401)** | [.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/RAK_3401_repeater-v1.19.0-lg.3-df86daf.zip) | [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/RAK_3401_repeater-v1.19.0-lg.3-df86daf.uf2) |
+| **Seeed Xiao S3 WIO** | [.bin](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/Xiao_S3_WIO_repeater-v1.19.0-lg.3-df86daf.bin) | - |
+| **GAT562 30S** | [.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/GAT562_30S_Mesh_Kit_repeater-v1.19.0-lg.3-df86daf.zip) | [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/GAT562_30S_Mesh_Kit_repeater-v1.19.0-lg.3-df86daf.uf2) |
+| **Heltec T114** | [.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/Heltec_t114_repeater-v1.19.0-lg.3-df86daf.zip) | [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/Heltec_t114_repeater-v1.19.0-lg.3-df86daf.uf2) |
+| **ThinkNode M6** | [.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/ThinkNode_M6_repeater-v1.19.0-lg.3-df86daf.zip) | [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/ThinkNode_M6_repeater-v1.19.0-lg.3-df86daf.uf2) |
+
+**Une autre carte ?** Presque toutes les cartes compatibles MeshCore sont dans la [liste complète](https://github.com/TwinRocket/LoomGuard-firmware/releases/latest). Prenez le fichier qui porte le nom exact de votre carte, sans `-merged` dans le nom : les fichiers `-merged` effacent la carte. **N'installez pas le fichier d'une autre carte.**
 
 ### À quoi ça sert
 
@@ -16,7 +38,7 @@ LoomGuard est un programme (firmware) pour les **répéteurs MeshCore**. Il remp
 
 Rien ne change pour les autres : votre répéteur continue de fonctionner avec l'application MeshCore et avec les répéteurs officiels.
 
-### Les différences avec MeshCore 1.19
+### Les différences avec le firmware officiel
 
 | | MeshCore | LoomGuard |
 |---|---|---|
@@ -28,25 +50,12 @@ Rien ne change pour les autres : votre répéteur continue de fonctionner avec l
 
 Les messages des canaux ne sont jamais limités. Les messages privés peuvent l'être si l'échange est très intense.
 
-### Télécharger
-
-Choisissez la ligne de votre carte et cliquez sur le fichier.
-
-| Votre carte | Fichier à télécharger | Autre possibilité |
-|---|---|---|
-| **Heltec V4** | [LoomGuard-lg3-Heltec-V4.bin](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/LoomGuard-lg3-Heltec-V4.bin) | Mise à jour par Wi-Fi avec le même fichier |
-| **Heltec V3** | [LoomGuard-lg3-Heltec-V3.bin](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/LoomGuard-lg3-Heltec-V3.bin) | Mise à jour par Wi-Fi avec le même fichier |
-| **RAK4631** | [LoomGuard-lg3-RAK4631.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/LoomGuard-lg3-RAK4631.zip) | Par copie sur la carte : [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/LoomGuard-lg3-RAK4631.uf2) |
-| **SenseCAP Solar (P1, P1 Pro)** | [LoomGuard-lg3-SenseCAP-Solar.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/LoomGuard-lg3-SenseCAP-Solar.zip) | Par copie sur la carte : [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/LoomGuard-lg3-SenseCAP-Solar.uf2) |
-
-Votre carte n'est pas dans la liste ? Demandez à la personne qui vous a envoyé ici. **N'installez pas le fichier d'une autre carte.**
-
 ### Installer avec un câble USB
 
 1. Branchez la carte à un ordinateur et ouvrez [flasher.meshcore.io](https://flasher.meshcore.io) avec **Chrome** ou **Edge**.
 2. Cliquez sur **Custom Firmware** et choisissez le fichier téléchargé.
 3. **Ne cochez pas « Erase device »** et ne cliquez pas sur « Erase Flash » : cela effacerait l'identité de votre répéteur.
-4. Pour un RAK4631 ou un SenseCAP, cliquez d'abord sur **Enter DFU mode**.
+4. Avec un fichier `.zip`, cliquez d'abord sur **Enter DFU mode**.
 5. Cliquez sur **Flash!** et attendez la fin.
 
 Votre répéteur garde son nom, son mot de passe et ses réglages.
@@ -57,14 +66,14 @@ Si la carte est neuve, installez d'abord MeshCore « Repeater » depuis ce même
 
 Connectez-vous au répéteur en administrateur dans l'application MeshCore, ouvrez la ligne de commande et envoyez `start ota`. Restez à côté du répéteur.
 
-- **Heltec :** connectez-vous au réseau Wi-Fi `MeshCore-OTA`, ouvrez l'adresse donnée dans la réponse et envoyez le fichier `.bin`.
-- **RAK4631 et SenseCAP :** envoyez le fichier `.zip` avec l'application **nRF Device Firmware Update** (Bluetooth). Si l'envoi échoue, il faudra peut-être brancher la carte en USB.
+- **Cartes avec un fichier `.bin` :** connectez-vous au réseau Wi-Fi `MeshCore-OTA`, ouvrez l'adresse donnée dans la réponse et envoyez le fichier `.bin`.
+- **Cartes avec un fichier `.zip` :** envoyez-le avec l'application **nRF Device Firmware Update** (Bluetooth). Si l'envoi échoue, il faudra peut-être brancher la carte en USB.
 
 ### Vérifier
 
-Envoyez la commande `ver`. La réponse doit contenir `v1.19.0-lg.3`, sans `-rc` après.
+Envoyez la commande `ver`. La réponse doit contenir `lg.3`, sans `-rc` après.
 
-Si vous voyez encore l'ancienne version, envoyez `reboot`, puis de nouveau `ver`. Si rien ne change sur une Heltec, refaites la mise à jour par Wi-Fi.
+Si vous voyez encore l'ancienne version, envoyez `reboot`, puis de nouveau `ver`. Si rien ne change, refaites la mise à jour par Wi-Fi.
 
 ### Désactiver une fonction
 
@@ -88,9 +97,31 @@ LoomGuard est un projet indépendant, basé sur [MeshCore](https://github.com/me
 
 ## English
 
-LoomGuard is a firmware for **MeshCore repeaters**. It replaces the official firmware of your repeater and is based on its version 1.19.
+LoomGuard is a firmware for **MeshCore repeaters**. It builds on the official firmware, follows its versions, and adds protection against devices that talk too much.
 
-**This is the first version, and it is still young.** It has run on a few repeaters only. Start with a repeater that is easy to reach if you can.
+The project moves forward with your feedback. Start with a repeater that is easy to update if you can.
+
+### Installation
+
+1. Download the file for your board.
+2. Install it [with a USB cable](#install-with-a-usb-cable) or [without a cable](#install-without-a-cable).
+3. Done: your repeater keeps its name, password and settings.
+
+| Your board | File to download | USB copy |
+|---|---|---|
+| **Heltec V4** | [.bin](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/heltec_v4_repeater-v1.19.0-lg.3-df86daf.bin) | - |
+| **Heltec V4 R8** | [.bin](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/heltec_v4_r8_repeater-v1.19.0-lg.3-df86daf.bin) | - |
+| **SenseCAP Solar (P1, P1 Pro)** | [.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/SenseCap_Solar_repeater-v1.19.0-lg.3-df86daf.zip) | [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/SenseCap_Solar_repeater-v1.19.0-lg.3-df86daf.uf2) |
+| **RAK4631** | [.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/RAK_4631_repeater-v1.19.0-lg.3-df86daf.zip) | [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/RAK_4631_repeater-v1.19.0-lg.3-df86daf.uf2) |
+| **Heltec V3** | [.bin](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/Heltec_v3_repeater-v1.19.0-lg.3-df86daf.bin) | - |
+| **Seeed Xiao nRF52 WIO** | [.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/Xiao_nrf52_repeater-v1.19.0-lg.3-df86daf.zip) | [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/Xiao_nrf52_repeater-v1.19.0-lg.3-df86daf.uf2) |
+| **RAK 1W (RAK3401)** | [.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/RAK_3401_repeater-v1.19.0-lg.3-df86daf.zip) | [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/RAK_3401_repeater-v1.19.0-lg.3-df86daf.uf2) |
+| **Seeed Xiao S3 WIO** | [.bin](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/Xiao_S3_WIO_repeater-v1.19.0-lg.3-df86daf.bin) | - |
+| **GAT562 30S** | [.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/GAT562_30S_Mesh_Kit_repeater-v1.19.0-lg.3-df86daf.zip) | [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/GAT562_30S_Mesh_Kit_repeater-v1.19.0-lg.3-df86daf.uf2) |
+| **Heltec T114** | [.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/Heltec_t114_repeater-v1.19.0-lg.3-df86daf.zip) | [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/Heltec_t114_repeater-v1.19.0-lg.3-df86daf.uf2) |
+| **ThinkNode M6** | [.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/ThinkNode_M6_repeater-v1.19.0-lg.3-df86daf.zip) | [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/ThinkNode_M6_repeater-v1.19.0-lg.3-df86daf.uf2) |
+
+**Another board?** Almost every board that MeshCore supports is in the [full list](https://github.com/TwinRocket/LoomGuard-firmware/releases/latest). Take the file with the exact name of your board, without `-merged` in its name: `-merged` files erase the board. **Do not install the file of another board.**
 
 ### What it is for
 
@@ -100,7 +131,7 @@ LoomGuard is a firmware for **MeshCore repeaters**. It replaces the official fir
 
 Nothing changes for others: your repeater still works with the MeshCore app and with official repeaters.
 
-### Differences from MeshCore 1.19
+### Differences from the official firmware
 
 | | MeshCore | LoomGuard |
 |---|---|---|
@@ -112,25 +143,12 @@ Nothing changes for others: your repeater still works with the MeshCore app and 
 
 Channel messages are never limited. Private messages can be if the exchange is very intense.
 
-### Download
-
-Find your board and click the file.
-
-| Your board | File to download | Other way |
-|---|---|---|
-| **Heltec V4** | [LoomGuard-lg3-Heltec-V4.bin](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/LoomGuard-lg3-Heltec-V4.bin) | Update over Wi-Fi with the same file |
-| **Heltec V3** | [LoomGuard-lg3-Heltec-V3.bin](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/LoomGuard-lg3-Heltec-V3.bin) | Update over Wi-Fi with the same file |
-| **RAK4631** | [LoomGuard-lg3-RAK4631.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/LoomGuard-lg3-RAK4631.zip) | By copying to the board: [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/LoomGuard-lg3-RAK4631.uf2) |
-| **SenseCAP Solar (P1, P1 Pro)** | [LoomGuard-lg3-SenseCAP-Solar.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/LoomGuard-lg3-SenseCAP-Solar.zip) | By copying to the board: [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/LoomGuard-lg3-SenseCAP-Solar.uf2) |
-
-Your board is not listed? Ask the person who sent you here. **Do not install the file of another board.**
-
 ### Install with a USB cable
 
 1. Connect the board to a computer and open [flasher.meshcore.io](https://flasher.meshcore.io) with **Chrome** or **Edge**.
 2. Click **Custom Firmware** and choose the file you downloaded.
 3. **Do not tick "Erase device"** and do not click "Erase Flash": that would erase the identity of your repeater.
-4. For a RAK4631 or a SenseCAP, click **Enter DFU mode** first.
+4. With a `.zip` file, click **Enter DFU mode** first.
 5. Click **Flash!** and wait until it ends.
 
 Your repeater keeps its name, password and settings.
@@ -141,14 +159,14 @@ If the board is new, first install MeshCore "Repeater" from the same site and se
 
 Log in to the repeater as administrator in the MeshCore app, open the command line and send `start ota`. Stay next to the repeater.
 
-- **Heltec:** join the `MeshCore-OTA` Wi-Fi network, open the address given in the reply and upload the `.bin` file.
-- **RAK4631 and SenseCAP:** send the `.zip` file with the **nRF Device Firmware Update** app (Bluetooth). If it fails, you may need to connect the board over USB.
+- **Boards with a `.bin` file:** join the `MeshCore-OTA` Wi-Fi network, open the address given in the reply and upload the `.bin` file.
+- **Boards with a `.zip` file:** send it with the **nRF Device Firmware Update** app (Bluetooth). If it fails, you may need to connect the board over USB.
 
 ### Check
 
-Send the `ver` command. The reply must contain `v1.19.0-lg.3`, with no `-rc` after it.
+Send the `ver` command. The reply must contain `lg.3`, with no `-rc` after it.
 
-If you still see the old version, send `reboot`, then `ver` again. If nothing changes on a Heltec, update again over Wi-Fi.
+If you still see the old version, send `reboot`, then `ver` again. If nothing changes, update again over Wi-Fi.
 
 ### Turn off a function
 
