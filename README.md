@@ -6,7 +6,7 @@
 
 LoomGuard est un programme (firmware) pour les **répéteurs MeshCore**. Il remplace le firmware officiel de votre répéteur, dont il reprend la version 1.19.
 
-**C'est une version d'essai.** Installez-la de préférence sur un répéteur facile à atteindre.
+**C'est la première version, encore jeune.** Elle n'a tourné que sur quelques répéteurs. Commencez de préférence par un répéteur facile à atteindre.
 
 ### À quoi ça sert
 
@@ -34,10 +34,10 @@ Choisissez la ligne de votre carte et cliquez sur le fichier.
 
 | Votre carte | Fichier à télécharger | Autre possibilité |
 |---|---|---|
-| **Heltec V4** | [LoomGuard-rc7-Heltec-V4.bin](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3-rc.7/LoomGuard-rc7-Heltec-V4.bin) | Mise à jour par Wi-Fi avec le même fichier |
-| **Heltec V3** | [LoomGuard-rc7-Heltec-V3.bin](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3-rc.7/LoomGuard-rc7-Heltec-V3.bin) | Mise à jour par Wi-Fi avec le même fichier |
-| **RAK4631** | [LoomGuard-rc7-RAK4631.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3-rc.7/LoomGuard-rc7-RAK4631.zip) | Par copie sur la carte : [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3-rc.7/LoomGuard-rc7-RAK4631.uf2) |
-| **SenseCAP Solar (P1, P1 Pro)** | [LoomGuard-rc7-SenseCAP-Solar.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3-rc.7/LoomGuard-rc7-SenseCAP-Solar.zip) | Par copie sur la carte : [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3-rc.7/LoomGuard-rc7-SenseCAP-Solar.uf2) |
+| **Heltec V4** | [LoomGuard-lg3-Heltec-V4.bin](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/LoomGuard-lg3-Heltec-V4.bin) | Mise à jour par Wi-Fi avec le même fichier |
+| **Heltec V3** | [LoomGuard-lg3-Heltec-V3.bin](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/LoomGuard-lg3-Heltec-V3.bin) | Mise à jour par Wi-Fi avec le même fichier |
+| **RAK4631** | [LoomGuard-lg3-RAK4631.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/LoomGuard-lg3-RAK4631.zip) | Par copie sur la carte : [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/LoomGuard-lg3-RAK4631.uf2) |
+| **SenseCAP Solar (P1, P1 Pro)** | [LoomGuard-lg3-SenseCAP-Solar.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/LoomGuard-lg3-SenseCAP-Solar.zip) | Par copie sur la carte : [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/LoomGuard-lg3-SenseCAP-Solar.uf2) |
 
 Votre carte n'est pas dans la liste ? Demandez à la personne qui vous a envoyé ici. **N'installez pas le fichier d'une autre carte.**
 
@@ -62,7 +62,7 @@ Connectez-vous au répéteur en administrateur dans l'application MeshCore, ouvr
 
 ### Vérifier
 
-Envoyez la commande `ver`. La réponse doit contenir `lg.3-rc.7`.
+Envoyez la commande `ver`. La réponse doit contenir `v1.19.0-lg.3`, sans `-rc` après.
 
 Si vous voyez encore l'ancienne version, envoyez `reboot`, puis de nouveau `ver`. Si rien ne change sur une Heltec, refaites la mise à jour par Wi-Fi.
 
@@ -90,7 +90,7 @@ LoomGuard est un projet indépendant, basé sur [MeshCore](https://github.com/me
 
 LoomGuard is a firmware for **MeshCore repeaters**. It replaces the official firmware of your repeater and is based on its version 1.19.
 
-**This is a test version.** Install it on a repeater that is easy to reach if you can.
+**This is the first version, and it is still young.** It has run on a few repeaters only. Start with a repeater that is easy to reach if you can.
 
 ### What it is for
 
@@ -118,10 +118,10 @@ Find your board and click the file.
 
 | Your board | File to download | Other way |
 |---|---|---|
-| **Heltec V4** | [LoomGuard-rc7-Heltec-V4.bin](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3-rc.7/LoomGuard-rc7-Heltec-V4.bin) | Update over Wi-Fi with the same file |
-| **Heltec V3** | [LoomGuard-rc7-Heltec-V3.bin](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3-rc.7/LoomGuard-rc7-Heltec-V3.bin) | Update over Wi-Fi with the same file |
-| **RAK4631** | [LoomGuard-rc7-RAK4631.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3-rc.7/LoomGuard-rc7-RAK4631.zip) | By copying to the board: [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3-rc.7/LoomGuard-rc7-RAK4631.uf2) |
-| **SenseCAP Solar (P1, P1 Pro)** | [LoomGuard-rc7-SenseCAP-Solar.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3-rc.7/LoomGuard-rc7-SenseCAP-Solar.zip) | By copying to the board: [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3-rc.7/LoomGuard-rc7-SenseCAP-Solar.uf2) |
+| **Heltec V4** | [LoomGuard-lg3-Heltec-V4.bin](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/LoomGuard-lg3-Heltec-V4.bin) | Update over Wi-Fi with the same file |
+| **Heltec V3** | [LoomGuard-lg3-Heltec-V3.bin](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/LoomGuard-lg3-Heltec-V3.bin) | Update over Wi-Fi with the same file |
+| **RAK4631** | [LoomGuard-lg3-RAK4631.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/LoomGuard-lg3-RAK4631.zip) | By copying to the board: [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/LoomGuard-lg3-RAK4631.uf2) |
+| **SenseCAP Solar (P1, P1 Pro)** | [LoomGuard-lg3-SenseCAP-Solar.zip](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/LoomGuard-lg3-SenseCAP-Solar.zip) | By copying to the board: [.uf2](https://github.com/TwinRocket/LoomGuard-firmware/releases/download/v1.19.0-lg.3/LoomGuard-lg3-SenseCAP-Solar.uf2) |
 
 Your board is not listed? Ask the person who sent you here. **Do not install the file of another board.**
 
@@ -146,7 +146,7 @@ Log in to the repeater as administrator in the MeshCore app, open the command li
 
 ### Check
 
-Send the `ver` command. The reply must contain `lg.3-rc.7`.
+Send the `ver` command. The reply must contain `v1.19.0-lg.3`, with no `-rc` after it.
 
 If you still see the old version, send `reboot`, then `ver` again. If nothing changes on a Heltec, update again over Wi-Fi.
 
