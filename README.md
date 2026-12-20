@@ -10,9 +10,11 @@ Le projet avance grâce à vos retours. Commencez de préférence par un répét
 
 ### Installation
 
-1. Téléchargez le fichier de votre carte.
-2. Installez-le [avec un câble USB](#installer-avec-un-câble-usb) ou [sans câble](#installer-sans-câble).
-3. C'est prêt : votre répéteur garde son nom, son mot de passe et ses réglages.
+**Le plus simple, avec un câble USB :** ouvrez le [flasher Meshloom](https://meshloom.app/flasher/) avec **Chrome** ou **Edge**, choisissez votre carte, puis « Répéteur · LoomGuard ». Il n'y a aucun fichier à télécharger.
+
+**Sans câble :** téléchargez le fichier de votre carte ci-dessous, puis [suivez ces étapes](#installer-sans-câble).
+
+Votre répéteur garde son nom, son mot de passe et ses réglages.
 
 | Votre carte | Fichier à télécharger | Copie par USB |
 |---|---|---|
@@ -52,15 +54,15 @@ Les messages des canaux ne sont jamais limités. Les messages privés peuvent l'
 
 ### Installer avec un câble USB
 
-1. Branchez la carte à un ordinateur et ouvrez [flasher.meshcore.io](https://flasher.meshcore.io) avec **Chrome** ou **Edge**.
-2. Cliquez sur **Custom Firmware** et choisissez le fichier téléchargé.
-3. **Ne cochez pas « Erase device »** et ne cliquez pas sur « Erase Flash » : cela effacerait l'identité de votre répéteur.
-4. Avec un fichier `.zip`, cliquez d'abord sur **Enter DFU mode**.
-5. Cliquez sur **Flash!** et attendez la fin.
+1. Branchez la carte à un ordinateur et ouvrez le [flasher Meshloom](https://meshloom.app/flasher/) avec **Chrome** ou **Edge**.
+2. Choisissez votre carte, puis « Répéteur · LoomGuard ».
+3. Si la case **« Tout effacer »** apparaît, **ne la cochez pas** : elle efface l'identité et les réglages de votre répéteur.
+4. Si le bouton **Forcer le mode DFU** apparaît, cliquez d'abord dessus.
+5. Cliquez sur **Flasher** et attendez la fin.
 
-Votre répéteur garde son nom, son mot de passe et ses réglages.
+Si la carte est neuve, installez d'abord le répéteur MeshCore officiel depuis cette même page et réglez-le. Passez ensuite à LoomGuard.
 
-Si la carte est neuve, installez d'abord MeshCore « Repeater » depuis ce même site et réglez-la. Passez ensuite à LoomGuard.
+Votre carte n'est pas dans le flasher ? Téléchargez son fichier, ouvrez [flasher.meshcore.io](https://flasher.meshcore.io) et cliquez sur **Custom Firmware**. Ne cochez pas « Erase device ». Avec un fichier `.zip`, cliquez d'abord sur **Enter DFU mode**.
 
 ### Installer sans câble
 
@@ -103,9 +105,11 @@ The project moves forward with your feedback. Start with a repeater that is easy
 
 ### Installation
 
-1. Download the file for your board.
-2. Install it [with a USB cable](#install-with-a-usb-cable) or [without a cable](#install-without-a-cable).
-3. Done: your repeater keeps its name, password and settings.
+**The easiest way, with a USB cable:** open the [Meshloom flasher](https://meshloom.app/en/flasher/) with **Chrome** or **Edge**, choose your board, then "Repeater · LoomGuard". There is no file to download.
+
+**Without a cable:** download the file for your board below, then [follow these steps](#install-without-a-cable).
+
+Your repeater keeps its name, password and settings.
 
 | Your board | File to download | USB copy |
 |---|---|---|
@@ -145,15 +149,15 @@ Channel messages are never limited. Private messages can be if the exchange is v
 
 ### Install with a USB cable
 
-1. Connect the board to a computer and open [flasher.meshcore.io](https://flasher.meshcore.io) with **Chrome** or **Edge**.
-2. Click **Custom Firmware** and choose the file you downloaded.
-3. **Do not tick "Erase device"** and do not click "Erase Flash": that would erase the identity of your repeater.
-4. With a `.zip` file, click **Enter DFU mode** first.
-5. Click **Flash!** and wait until it ends.
+1. Connect the board to a computer and open the [Meshloom flasher](https://meshloom.app/en/flasher/) with **Chrome** or **Edge**.
+2. Choose your board, then "Repeater · LoomGuard".
+3. If the **"Erase everything"** box appears, **do not tick it**: it erases the identity and settings of your repeater.
+4. If the **Force DFU mode** button appears, click it first.
+5. Click **Flash** and wait until it ends.
 
-Your repeater keeps its name, password and settings.
+If the board is new, first install the official MeshCore repeater from the same page and set it up. Then install LoomGuard.
 
-If the board is new, first install MeshCore "Repeater" from the same site and set it up. Then install LoomGuard.
+Your board is not in the flasher? Download its file, open [flasher.meshcore.io](https://flasher.meshcore.io) and click **Custom Firmware**. Do not tick "Erase device". With a `.zip` file, click **Enter DFU mode** first.
 
 ### Install without a cable
 
